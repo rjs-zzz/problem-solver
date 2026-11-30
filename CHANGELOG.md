@@ -2,6 +2,12 @@
 
 본 저장소는 [Semantic Versioning](https://semver.org/lang/ko/)을 따른다.
 
+## [1.8.4] — 2026-12-01
+
+### 변경 (월간 자가개선 점검 2026-12 — 지식 원장만, 절차 변경 없음)
+- `shared/knowledge_ledger.md` 첫 등록 4건: K1 LLM 평가자 자기 선호, K2 다중 에이전트 토론 실패 모드, K3 ACH 매트릭스 구조와 확증 편향, K4 공공부문 AI 윤리기준.
+- `improvement_inbox.md`: 절차 후보 2건을 보류로 기록(작성자 은닉, 토론 입장 변경 시 새 근거).
+
 ## [1.8.3] — 2026-11-26
 
 ### 변경 (Claude Code 실사용 시험 반영 — `evals/results/2026-11-26_cc-live.md`)
