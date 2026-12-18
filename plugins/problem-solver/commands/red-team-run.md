@@ -18,7 +18,7 @@ disable-model-invocation: true
 ## 2. 모델 지정 (R3)
 
 - 인자에 `--model`이 있으면 그것을 쓴다.
-- 없으면 지금 응답하는 모델과 **다른 모델**을 고른다(rt_protocol.md 2절 R3 기준): Opus → `sonnet`, Sonnet → `opus`, Haiku → `sonnet`, Fable·Mythos → `opus`.
+- 없으면 지금 응답하는 모델과 **다른 모델**을 고른다(rt_protocol.md 2절 R3 기준): Opus → `sonnet`, Sonnet → `opus`, Haiku → `sonnet`, Fable → `opus`. (선택지는 opus·sonnet·haiku·fable이다. 그 밖의 모델명은 쓰지 않는다.)
 - 같은 계열밖에 쓸 수 없으면 그대로 진행하되 R3 미충족(독립성 '중간')을 미리 1줄 알린다.
 
 ## 3. 하위 작업 실행

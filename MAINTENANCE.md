@@ -13,7 +13,7 @@
 ## 1. 수집 (검색 12회 이내)
 
 1. `improvement_inbox.md`와 저장소 Issue의 개선 후보를 읽는다.
-2. `shared/knowledge_ledger.md`에서 확인일이 12개월을 넘은 항목을 재확인한다.
+2. `improvement_inbox.md`의 「지식」 항목 중 확인일이 12개월을 넘은 것을 재확인한다.
 3. 스킬의 단계·모듈별로 "이 절차가 쓰는 방법보다 나은 최근 방법이 있는가"를 탐색한다.
    절차는 `shared/frontier_scan.md` 3~4절(검색어 일반화, 연 것만 싣기, 반대 증거 병행)을 따른다.
 
@@ -21,7 +21,7 @@
 
 | 구분 | 내용 | 반영 경로 |
 |---|---|---|
-| 지식 | 사안에 쓸 수 있는 검증된 동향 (연구·사례·제도) | `shared/knowledge_ledger.md`에 항목 추가 |
+| 지식 | 사안에 쓸 수 있는 검증된 동향 (연구·사례·제도) | `improvement_inbox.md` 「지식」 절에 확인일과 함께 추가 (스킬 배포본에는 넣지 않는다) |
 | 절차 | 단계·기준·출력 형식을 바꾸는 개선안 | SKILL.md·모듈·템플릿 수정 (시험 필수) |
 | 기각 | 근거가 약하거나 적용 조건이 맞지 않음 | 사유 1줄과 함께 PR 본문에 기록 |
 
@@ -40,7 +40,7 @@
 ## 4. PR 작성
 
 1. 브랜치: `improve/YYYY-MM`
-2. 버전: 절차 변경이 있으면 minor, 지식 원장만 바꿨으면 patch를 올린다
+2. 버전: 절차 변경이 있으면 minor, 문구만 바꿨으면 patch를 올린다
    (`.claude-plugin/marketplace.json`, 각 `plugin.json`, `CHANGELOG.md`).
 3. `python tools/sync_common.py` → `python tools/build_dist.py` → `python tools/build_evals.py` → `python tools/validate.py`를
    실행하고 통과를 확인한다 (PR에서는 GitHub Actions가 같은 점검을 돌린다).
