@@ -192,13 +192,27 @@ for w in warns:
     print("  [참고]", w)
 
 # 폐기한 역할극 절차의 옛 표현이 배포 대상에 남았는지 (2026-12 역할극 루프 정리)
-STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드"]
+STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드", "좌우할 때만 1회"]
 for g in ["plugins/**/*.md", "plugins/**/*.json", ".claude-plugin/*.json", "README*.md", "shared/*.md", "COMMON_CONTROLS.md"]:
     for p in glob.glob(os.path.join(ROOT, g), recursive=True):
         t = open(p, encoding="utf-8").read()
         for w in STALE:
             if w in t:
                 errs.append(f"{rel(p)}: 폐기한 표현 '{w}'")
+
+# 템플릿이 모듈 요구 항목을 담는지 (2026-12 시험: Ⅴ장 옛 구성 때문에 정식 스틸맨 누락)
+PSK = os.path.join(ROOT, "plugins/problem-solver/skills/problem-solver")
+NEED = {
+    "templates/report_full.md": ["결론 요약 카드", "축별 지적과 방어 판정", "독립 스틸맨", "종합 판정", "Pre-mortem"],
+    "modules/04_decision.md": ["## 약식 간이판정"],
+    "templates/report_short.md": ["약식 간이판정", "스틸맨 1회"],
+    "SKILL.md": ["「약식 간이판정」"],
+}
+for f, ws in NEED.items():
+    t = open(os.path.join(PSK, f), encoding="utf-8").read()
+    for w in ws:
+        if w not in t:
+            errs.append(f"problem-solver/{f}: 필수 항목 '{w}' 없음")
 
 for e in errs:
     print("  [실패]", e)
