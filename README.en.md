@@ -34,7 +34,7 @@ between phases.
 3. **What to prepare** — only two things are required: the problem statement, and the content of the options when you ask for a comparison. Success criteria, constraints, evidence (figures, quotes, regulations) and an `[조직 프로필]` (organization profile) block are recommended. The skill stops to ask only when a required input is missing; everything else is filled with labelled assumptions, and the first page of the report lists the input status and the three inputs that would change the conclusion.
 4. **Size** — say "약식으로" (1–3 pages, runs without asking), "표준으로" (5–10 pages) or "정식으로" (up to 15 pages, plan approval first).
 
-**Frontier scan** — before the analysis each skill runs one bounded web search for recent theory, research, cases and policy changes relevant to the matter, using generalized queries only (no internal names or amounts). Only sources actually opened are cited, each judged adopt / reference / reject in an appendix. Say "탐색 생략" to skip or "탐색 강화" to widen it.
+**Frontier scan** — for formal-scale runs, or when you ask for it, the skill runs one bounded web search before the analysis for recent theory, research, cases and policy changes relevant to the matter (short and standard runs skip it and note one line), using generalized queries only (no internal names or amounts). Only sources actually opened are cited, each judged adopt / reference / reject in an appendix. Say "탐색 생략" to skip or "탐색 강화" to widen it.
 
 Mask personal and confidential data before uploading. One model performs both the analysis and the review, so have a person re-check important decisions.
 
@@ -82,8 +82,11 @@ Rules and block schemas: [`shared/rt_protocol.md`](shared/rt_protocol.md). The s
 ```
 
 What changes in Claude Code: the red-team step runs **automatically** in a `red-team-reviewer` sub-agent with a
-separate context and a different model family, and its `[RT-RETURN]` is applied without copy-paste.
+separate context and a different model, and its `[RT-RETURN]` is applied without copy-paste.
 Any finished document can be red-teamed with `/problem-solver:red-team-run <file>` (optional `--model sonnet`).
+Formal-scale runs gather evidence in parallel: `evidence-researcher` sub-agents (Sonnet, read/search tools only) each take one
+track (law, cases, figures; then one per option) and return `[EV-OUT]`; the main session judges and writes. Sub-agents never spawn
+sub-agents. A cross-check by another vendor's model is optional, off by default, and paste-based unless you approve the package.
 Reports are saved to `outputs/YYYYMMDD_<topic>_<type>_v1.md` in the working folder.
 
 ### Claude.ai (web/desktop/mobile) — upload one file
