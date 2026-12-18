@@ -190,6 +190,16 @@ else:
 
 for w in warns:
     print("  [참고]", w)
+
+# 폐기한 역할극 절차의 옛 표현이 배포 대상에 남았는지 (2026-12 역할극 루프 정리)
+STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드"]
+for g in ["plugins/**/*.md", "plugins/**/*.json", ".claude-plugin/*.json", "README*.md", "shared/*.md", "COMMON_CONTROLS.md"]:
+    for p in glob.glob(os.path.join(ROOT, g), recursive=True):
+        t = open(p, encoding="utf-8").read()
+        for w in STALE:
+            if w in t:
+                errs.append(f"{rel(p)}: 폐기한 표현 '{w}'")
+
 for e in errs:
     print("  [실패]", e)
 print(f"점검 — 스킬 {len(skills)}개, 버전 {ver}, 실패 {len(errs)}건, 참고 {len(warns)}건")

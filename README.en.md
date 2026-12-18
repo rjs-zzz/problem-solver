@@ -4,8 +4,8 @@
 
 A structured problem-solving Claude Skill that walks any work problem
 through **6 phases** (Framing → Structuring → Root Cause → Options →
-Decision → Reporting), and runs every conclusion through a **5-persona
-critic panel** before it's finalized.
+Decision → Reporting), and runs every conclusion through a **five-axis
+critical review** before it's finalized.
 
 Triggers on requests that need a **single, defensible conclusion**
 (a choice, a go/no-go, a root-cause finding) — "should we do A or B",
@@ -48,11 +48,16 @@ instead.
   trees, Kepner-Tregoe root-cause analysis, Working Backwards,
   weighted decision matrices**
 - At standard/full scale, every conclusion passes through a
-  **5-persona critic panel** (First-Principles Thinker, Naive
-  Outsider, 360° Auditor, Frontier Creator, Full Dissenter) — each
-  sees only a one-page brief and attacks from a different angle
-  before the panel renders a verdict (short-form scale condenses this
-  to an abbreviated 5-axis review + one steelman pass)
+  **five-axis critical review** (A essence, B premises, C checklist
+  audit, D upside, E full objection) — one pass over a one-page brief,
+  then a document-based defense verdict (holds / fails / unresolved
+  (conditional)) and a final ruling (short-form scale: abbreviated
+  C-axis checklist + one steelman pass). No persona role-play or debate rounds —
+  one model playing several roles is not independent review; use
+  red-team with a different model for that
+- Options are scored in one matrix, then cross-checked from finance,
+  field and audit viewpoints; only cells that would shift are flagged
+  as contested (no averaging of role-played score sheets)
 - Evidence is graded on a 4-tier scale ([Tier 1] local/primary
   sources down to [Tier 4] press releases), with confirmed facts and
   assumptions always labeled separately
@@ -61,7 +66,7 @@ instead.
 
 ## Independent review (red-team)
 
-Version 1.7.0 adds a second skill, **red-team**. A review done in the same conversation by the same model shares the author's reasoning and errors. For important decisions, run the critic panel (module 06) **in a new conversation, outside any project, with a different model**:
+Version 1.7.0 adds a second skill, **red-team**. A review done in the same conversation by the same model shares the author's reasoning and errors. For important decisions, run the critical review (module 06) **in a new conversation, outside any project, with a different model**:
 
 1. In the original conversation (standard or formal scale), choose **red-team** when asked for the review path. The skill stops after the draft and emits an `[RT-PACKET]`.
 2. Open a new conversation outside the project, pick a different model, and paste the whole response with "red-team으로".
@@ -120,7 +125,7 @@ ChatGPT and Gemini read the same SKILL.md format (the Agent Skills standard). Us
 
 [`examples/01_short-report_교육시스템-교체.md`](examples/01_short-report_교육시스템-교체.md)
 shows a complete short-form run: reframing, Kepner-Tregoe diagnosis, weighted
-matrix, assumption ledger, and the critical review panel.
+matrix, assumption ledger, and the five-axis critical review.
 
 ## Structure
 
@@ -138,7 +143,7 @@ problem-solver/
 │       │   ├── 03_options.md           # Working Backwards option generation
 │       │   ├── 04_decision.md          # Weighted matrix + reversibility test
 │       │   ├── 05_reporting.md         # Minto pyramid decision memo
-│       │   └── 06_critic-review.md     # Five-dissenter critical review panel
+│       │   └── 06_critic-review.md     # Five-axis critical review
 │       └── templates/
 │           ├── report_short.md         # Short report (1-3 pages)
 │           ├── report_full.md          # Standard / deep report (5-15 pages)
