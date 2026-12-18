@@ -2,6 +2,11 @@
 
 본 저장소는 [Semantic Versioning](https://semver.org/lang/ko/)을 따른다.
 
+## [2.0.1] — 2026-12-19
+
+### 변경
+- 하위 작업 비용 수치를 실측으로 정정: 근거 수집 검토자 약 3만 토큰, 도구를 다 물려받는 일반 하위 작업 약 9만 토큰 (problem-solver 「하위 에이전트·병렬 처리」, `references/parallel_dispatch.md`). 실사용 배관 시험 결과는 `evals/results/2026-12-19_2.0.1.md`.
+
 ## [2.0.0] — 2026-12-19
 
 기본 동작이 바뀌어 major로 올린다 (최신 동향 탐색 기본 해제, 하위 작업 구조 추가).
