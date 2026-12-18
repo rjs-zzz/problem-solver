@@ -20,7 +20,9 @@
 python tools/sync_common.py && python tools/build_dist.py && python tools/build_evals.py && python tools/validate.py
 ```
 
-validate가 실패하면 커밋하지 않는다. Windows(Git Bash)에서 `python`이 없으면 `py`로 실행한다.
+validate가 실패하면 커밋하지 않는다.
+
+동작·구성·파일 구조가 바뀌면 `README.md`·`README.en.md`도 같은 커밋에서 갱신한다 — 기능 설명, Claude Code 비교표, 폴더 구조도, 플러그인 개수를 현재 상태와 대조한다. Windows(Git Bash)에서 `python`이 없으면 `py`로 실행한다.
 
 ## 쓰는 규칙
 
