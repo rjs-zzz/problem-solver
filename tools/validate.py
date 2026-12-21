@@ -203,9 +203,11 @@ for g in ["plugins/**/*.md", "plugins/**/*.json", ".claude-plugin/*.json", "READ
 # 템플릿이 모듈 요구 항목을 담는지 (2026-12 시험: Ⅴ장 옛 구성 때문에 정식 스틸맨 누락)
 PSK = os.path.join(ROOT, "plugins/problem-solver/skills/problem-solver")
 NEED = {
-    "templates/report_full.md": ["결론 요약 카드", "축별 지적과 방어 판정", "독립 스틸맨", "종합 판정", "Pre-mortem"],
-    "modules/04_decision.md": ["## 약식 간이판정"],
-    "templates/report_short.md": ["약식 간이판정", "스틸맨 1회"],
+    "templates/report_full.md": ["결론 요약 카드", "축별 지적과 방어 판정", "독립 스틸맨", "종합 판정", "Pre-mortem", "없는 것을 **전부** 적는다", "빠진 요건마다", "모든 대안(Do Nothing 포함) 합계"],
+    "modules/04_decision.md": ["## 약식 간이판정", "금액 자료가 없는 대안이 있을 때", "모든 대안(Do Nothing 포함)의 합계"],
+    "modules/06_critic-review.md": ["없는 것을 **전부** 적는다", "**빠진 요건마다**"],
+    "templates/decision_matrix.md": ["Do Nothing 합계"],
+    "templates/report_short.md": ["약식 간이판정", "스틸맨 1회", "C축 약식 점검"],
     "SKILL.md": ["「약식 간이판정」"],
 }
 for f, ws in NEED.items():
