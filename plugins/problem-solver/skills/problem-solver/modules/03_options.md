@@ -5,6 +5,8 @@
 실행 가능한 복수 대안을 설계한다.
 선택지 없는 보고는 보고가 아니라 통보다.
 
+> **결론 유형 먼저 확인** — '원인 판정'이면 이 모듈의 대안 2~4개·Do Nothing 대신 modules/05 「결론 유형별 구성」을 따른다. 'Go·No-Go'면 대안은 Go / 조건부 Go / No-Go(현행 유지) 3개다. 착수 전에 그 표를 먼저 읽는다.
+
 ## 주력 방법론
 - Working Backwards (베이조스 — Amazon 주주서한;
   Bryar & Carr, Working Backwards, 2021):

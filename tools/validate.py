@@ -209,9 +209,9 @@ NEED = {
     "templates/decision_matrix.md": ["Do Nothing 합계"],
     "templates/report_short.md": ["약식 간이판정", "스틸맨 1회", "C축 약식 점검"],
     "SKILL.md": ["「약식 간이판정」", "자동 회귀는 안건당 1회", "결론 유형", "_레드팀용_v1.md"],
-    "modules/05_reporting.md": ["## 결론 유형별 구성", "## 실무 항목 — 언제 넣나", "## 건의사항 쓰는 법", "줄거리 점검"],
+    "modules/05_reporting.md": ["## 읽는 사람에게 맞춘다", "## 결론 유형별 구성", "## 실무 항목 — 언제 넣나", "## 건의사항 쓰는 법", "줄거리 점검"],
 }
-NEED["templates/report_full.md"] += ["법령·규정·절차 검토", "사례 비교", "총비용 비교", "이해관계자 영향과 대응", "예상 질의·답변"]
+NEED["templates/report_full.md"] += ["법령·규정·절차 검토", "사례 비교", "총비용 비교", "이해관계자 영향과 대응", "예상 질의·답변", "예상 반대 논리와 대응", "붙임 5 양식"]
 NEED["modules/04_decision.md"] += ["## 총비용 비교", "비교할 확인 금액 없음"]
 for f, ws in NEED.items():
     t = open(os.path.join(PSK, f), encoding="utf-8").read()

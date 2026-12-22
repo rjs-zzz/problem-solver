@@ -1,6 +1,6 @@
 ---
 name: red-team
-description: 완성된 보고서·기획안·기안문, 또는 problem-solver가 낸 [RT-PACKET]을 새 대화·다른 모델에서 독립적으로 공격·판정할 때 사용한다. "red-team으로", "레드팀 돌려줘", "레드팀 검증", "결재 전에 깨봐", "반대 검토해줘", "독립 검증해줘" 등을 명시하거나 [RT-PACKET] 블록을 붙여넣으면 트리거. 쓰는 중인 초안의 일반 검토("이 계획 검토해줘")는 judgment-core·feasibility-review-loop-p4 소관이고, 단계 간 정합 검증([DATA-PN-OUTPUT])은 planning-orchestrator를 쓴다. 문서를 다시 쓰지 않는다.
+description: 완성된 보고서·기획안·기안문, 또는 problem-solver가 낸 [RT-PACKET]을 새 대화·다른 모델에서 독립적으로 공격·판정할 때 사용한다. "red-team으로", "레드팀 돌려줘", "레드팀 검증", "결재 전에 깨봐", "반대 검토해줘", "독립 검증해줘" 등을 명시하거나 [RT-PACKET] 블록을 붙여넣으면 트리거. 쓰는 중인 초안의 일반 검토("이 계획 검토해줘")는 일반 판단 스킬·feasibility-review-loop-p4 소관이고, 단계 간 정합 검증([DATA-PN-OUTPUT])은 planning-orchestrator를 쓴다. 문서를 다시 쓰지 않는다.
 ---
 
 # Red-Team: 독립 검증 스킬
@@ -158,7 +158,7 @@ modules/06_critic-review.md를 로드해 강도대로 수행한다. 아래 특�
 |---|---|
 | 완성 문서의 독립 공격·판정 (새 대화·다른 모델) | **본 스킬** |
 | 단일 결론을 처음부터 도출 | problem-solver (레드팀 경로를 고르면 본 스킬로 패킷이 넘어옴) |
-| 쓰는 중인 계획·판단의 일반 검토 | judgment-core |
+| 쓰는 중인 계획·판단의 일반 검토 | 일반 판단 스킬 |
 | 복수 과제의 예산·법률 타당성 스크리닝 | feasibility-review-loop-p4 |
 | 계획 단계 간 정합 검증 (`[DATA-PN-OUTPUT]`) | planning-orchestrator Q-Gate |
 

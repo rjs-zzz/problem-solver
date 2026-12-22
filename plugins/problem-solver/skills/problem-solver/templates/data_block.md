@@ -7,6 +7,8 @@ problem-solver의 단일 결론을 planning-suite(P1~P6·orchestrator)가 재해
 - 보고서 본문의 확정 내용만 옮긴다 — 본문에 없는 판단·수치 추가 금지
 - 라벨([정량]/[추정]/[가정 An]/[확인 필요])은 본문 그대로 유지
 - 06 판정관이 "회귀" 판정한 결론은 블록을 출력하지 않는다 (미확정 결론 인계 금지)
+- 위임 호출인데 회귀 상한에 걸려 '잠정'으로 끝났으면 블록 대신 2줄을 돌려준다: `return_ref: 쟁점 키` / `판정 미확정 — 막힌 이유와 풀어 줄 자료`.
+  호출한 쪽은 그 쟁점을 [가정]·미해결 쟁점으로 안고 진행한다
 - 레드팀 검증 대기(잠정) 상태의 결론도 출력하지 않는다 — `[RT-RETURN]` 반영 후 확정본에서만 낸다
 - 필드가 해당 없음이면 `null` — 필드 삭제 금지 (Q-Gate 스키마 검사 대상)
 
@@ -18,6 +20,7 @@ meta:
   decision_id: PS-YYYYMMDD-nn
   scale: 약식 | 표준 | 정식
   origin: 단독 | P1~P6 | orchestrator
+  confidential: 예 | 아니오 | 불명
   return_ref: 호출 Phase의 쟁점 키 (예: P3.conflicts#2) | null
 question: 재정의 문제 (HMW 1문장)
 verdict:
