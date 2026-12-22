@@ -1,6 +1,6 @@
 {
   "name": "problem-solver",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "description": "구조적 문제해결 — 6단계 워크플로우 + 5축 반대 검토 + 독립 검증(red-team)",
   "author": {
     "name": "rjs-zzz",

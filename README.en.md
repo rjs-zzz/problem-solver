@@ -124,8 +124,8 @@ ChatGPT and Gemini read the same SKILL.md format (the Agent Skills standard). Us
 ### See the output before installing
 
 [`examples/01_short-report_교육시스템-교체.md`](examples/01_short-report_교육시스템-교체.md)
-shows a complete short-form run: reframing, Kepner-Tregoe diagnosis, weighted
-matrix, assumption ledger, and the five-axis critical review.
+shows a complete short-form run: conclusion and request, reframing and
+quick diagnosis, a simple ◎/△/× comparison, a short critical review, next steps, and the assumption ledger.
 
 ## Structure
 
