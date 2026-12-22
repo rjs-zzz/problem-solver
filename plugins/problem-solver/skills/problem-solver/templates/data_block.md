@@ -25,6 +25,7 @@ verdict:
   result: 권고안 요지 1~2줄
   panel_ruling: 유지 | 조건부 유지(조건 명시)
   review_mode: 내부 | 레드팀(모델·독립성 등급)
+  # 원인판정이면 result에 원인과 판정(확정/유력), options에 배제한 경쟁 가설을 적는다
 reversibility: Two-way | 부분가역 | One-way
 options:            # Do Nothing 포함, 전건
   - {id, 요지, 판정: 채택|기각, 사유 1줄}

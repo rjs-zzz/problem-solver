@@ -192,7 +192,7 @@ for w in warns:
     print("  [참고]", w)
 
 # 폐기한 역할극 절차의 옛 표현이 배포 대상에 남았는지 (2026-12 역할극 루프 정리)
-STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드", "좌우할 때만 1회"]
+STALE = ["5인 반대자 패널", "5-persona", "합의 조정록", "델타 분석", "이중 실행 교차검증", "Max Loop", "3자 독립 채점", "독립 3자 채점", "토론 2라운드", "좌우할 때만 1회", "미니 프리모템", "±10~20%"]
 for g in ["plugins/**/*.md", "plugins/**/*.json", ".claude-plugin/*.json", "README*.md", "shared/*.md", "COMMON_CONTROLS.md"]:
     for p in glob.glob(os.path.join(ROOT, g), recursive=True):
         t = open(p, encoding="utf-8").read()
@@ -208,8 +208,11 @@ NEED = {
     "modules/06_critic-review.md": ["없는 것을 **전부** 적는다", "**빠진 요건마다**"],
     "templates/decision_matrix.md": ["Do Nothing 합계"],
     "templates/report_short.md": ["약식 간이판정", "스틸맨 1회", "C축 약식 점검"],
-    "SKILL.md": ["「약식 간이판정」"],
+    "SKILL.md": ["「약식 간이판정」", "자동 회귀는 안건당 1회", "결론 유형", "_레드팀용_v1.md"],
+    "modules/05_reporting.md": ["## 결론 유형별 구성", "## 실무 항목 — 언제 넣나", "## 건의사항 쓰는 법", "줄거리 점검"],
 }
+NEED["templates/report_full.md"] += ["법령·규정·절차 검토", "사례 비교", "총비용 비교", "이해관계자 영향과 대응", "예상 질의·답변"]
+NEED["modules/04_decision.md"] += ["## 총비용 비교", "비교할 확인 금액 없음"]
 for f, ws in NEED.items():
     t = open(os.path.join(PSK, f), encoding="utf-8").read()
     for w in ws:

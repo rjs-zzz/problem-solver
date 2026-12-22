@@ -92,6 +92,8 @@ Any finished document can be red-teamed with `/problem-solver:red-team-run <file
 Formal-scale runs gather evidence in parallel: `evidence-researcher` sub-agents (Sonnet, read/search tools only) each take one
 track (law, cases, figures; then one per option) and return `[EV-OUT]`; the main session judges and writes. Sub-agents never spawn
 sub-agents. A cross-check by another vendor's model is optional, off by default, and paste-based unless you approve the package.
+Formal reports also include a legal/procedure check, comparable cases, total cost (setup, operation, transition, exit), stakeholder impact, and
+anticipated Q&A; root-cause requests use a cause table instead of an option matrix.
 Reports are saved to `outputs/YYYYMMDD_<topic>_<type>_v1.md` in the working folder.
 
 ### Claude.ai (web/desktop/mobile) — upload one file
