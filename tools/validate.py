@@ -207,7 +207,7 @@ NEED = {
     "modules/04_decision.md": ["## 약식 간이판정", "금액 자료가 없는 대안이 있을 때", "모든 대안(Do Nothing 포함)의 합계"],
     "modules/06_critic-review.md": ["없는 것을 **전부** 적는다", "**빠진 요건마다**"],
     "templates/decision_matrix.md": ["Do Nothing 합계"],
-    "templates/report_short.md": ["약식 간이판정", "스틸맨 1회", "C축 약식 점검"],
+    "templates/report_short.md": ["약식 간이판정", "스틸맨 1회", "위험 점검", "차점안과의 비교"],
     "SKILL.md": ["「약식 간이판정」", "자동 회귀는 안건당 1회", "결론 유형", "_레드팀용_v1.md"],
     "modules/05_reporting.md": ["## 읽는 사람에게 맞춘다", "## 결론 유형별 구성", "## 실무 항목 — 언제 넣나", "## 건의사항 쓰는 법", "줄거리 점검"],
 }
