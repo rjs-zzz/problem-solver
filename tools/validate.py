@@ -219,6 +219,82 @@ for f, ws in NEED.items():
         if w not in t:
             errs.append(f"problem-solver/{f}: 필수 항목 '{w}' 없음")
 
+# 문서 점검 — 링크·구조도·깨진 표시 (2026-12 전수 점검: 없앤 스킬의 내려받기 링크, 없는 저장소 링크, 옛 구조도, 취소선으로 보이는 '1~3매')
+from urllib.parse import unquote
+_REPO = os.path.basename(json.load(open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8"))["name"])
+_docs = [p for g in ("*.md", "examples/*.md", "evals/*.md", "evals/results/*.md", "shared/*.md") for p in glob.glob(os.path.join(ROOT, g))]
+
+
+def _slug(h):
+    h = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", re.sub(r"[`*]", "", h.strip().lower()))
+    return re.sub(r"[^\w\- ]", "", h).replace(" ", "-")
+
+
+def _blocks(t):
+    """취소선이 이어질 수 있는 단위(문단·목록 항목·표의 칸)로 나눈다."""
+    cur = []
+    for ln in t.split("\n") + [""]:
+        s = ln.strip()
+        if s.startswith("|"):
+            if cur:
+                yield " ".join(cur)
+                cur = []
+            yield from s.split("|")
+        elif not s or re.match(r"(#|[-*] |\d+\. |> ?)", s):
+            if cur:
+                yield " ".join(cur)
+            cur = [s] if s else []
+        else:
+            cur.append(s)
+
+
+for _p in _docs:
+    _raw = rd(_p)
+    _t = re.sub(r"`[^`\n]*`", "", re.sub(r"```.*?```", "", _raw, flags=re.S))
+    for _u in re.findall(r"\]\(([^)\s]+)\)", _t):
+        _m = re.match(rf"https://github\.com/rjs-zzz/{_REPO}/(?:raw|blob|tree)/main/(.+)", _u)
+        if _u.startswith(("http", "mailto")) and not _m:
+            continue
+        _path, _, _anc = (_m.group(1) if _m else _u).partition("#")
+        _q = os.path.join(ROOT, unquote(_path)) if _m else (os.path.normpath(os.path.join(os.path.dirname(_p), unquote(_path))) if _path else _p)
+        if not os.path.exists(_q):
+            errs.append(f"{rel(_p)}: 없는 파일 링크 → {_u}")
+        elif _anc and _q.endswith(".md") and unquote(_anc) not in {_slug(h) for h in re.findall(r"^#+ (.+)$", rd(_q), re.M)}:
+            errs.append(f"{rel(_p)}: 없는 절 링크 → {_u}")
+    for _b in _blocks(_t):
+        _hit = re.search(r"(?<![~\\])~(?=[^\s~])[^~]*?[^\s~\\]~(?!~)", _b)
+        if _hit:
+            errs.append(f"{rel(_p)}: 취소선으로 보이는 물결표 → {_hit.group(0)[:50]} (– 로 바꾼다)")
+    for _hit in re.findall(r"\*\*[^*\n]+[)\]\"'”’]\*\*(?=[가-힣A-Za-z])", _t):
+        errs.append(f"{rel(_p)}: 굵게 표시가 깨짐 → {_hit[:50]} (괄호를 ** 밖으로 뺀다)")
+
+# 구조도: 적힌 파일이 있고, 최상위 항목과 스킬 파일이 빠지지 않았는지
+for _f, _h in (("README.md", "## 구조"), ("README.en.md", "## Structure")):
+    _m = re.search(re.escape(_h) + r"\n+```\n(.*?)```", rd(os.path.join(ROOT, _f)), re.S)
+    if not _m:
+        errs.append(f"{_f}: 「{_h}」 구조도가 없습니다")
+        continue
+    _stack, _seen = [], set()
+    for _ln in _m.group(1).split("\n")[1:]:
+        _g = re.match(r"((?:[│ ]   )*)[├└]── (\S+)", _ln)
+        if not _g:
+            if _ln.strip():
+                errs.append(f"{_f} 구조도: 읽을 수 없는 줄 → {_ln.strip()[:60]}")
+            continue
+        _d = len(_g.group(1)) // 4
+        _stack = _stack[:_d] + [_g.group(2).strip("/")]
+        _rp = "/".join(_stack)
+        _seen.add(_rp)
+        if not os.path.exists(os.path.join(ROOT, _rp)):
+            errs.append(f"{_f} 구조도: 없는 경로 → {_rp}")
+    _top = {x.split("/")[0] for x in _seen}
+    for _x in os.listdir(ROOT):
+        if _x not in _top | {".git", ".gitignore", ".gitattributes", "outputs", ".DS_Store", ".claude"} and not _x.startswith("__"):
+            errs.append(f"{_f} 구조도: 최상위 항목 누락 → {_x}")
+    for _pl in glob.glob(os.path.join(ROOT, "plugins", "*")):
+        if f"plugins/{os.path.basename(_pl)}" not in _seen:
+            errs.append(f"{_f} 구조도: 플러그인 누락 → {os.path.basename(_pl)}")
+
 for e in errs:
     print("  [실패]", e)
 print(f"점검 — 스킬 {len(skills)}개, 버전 {ver}, 실패 {len(errs)}건, 참고 {len(warns)}건")

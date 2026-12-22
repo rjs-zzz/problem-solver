@@ -43,7 +43,7 @@
 2. 버전: 절차 변경이 있으면 minor, 문구만 바꿨으면 patch를 올린다
    (`.claude-plugin/marketplace.json`, 각 `plugin.json`, `CHANGELOG.md`).
 3. `python tools/sync_common.py` → `python tools/build_dist.py` → `python tools/build_evals.py` → `python tools/validate.py`를
-   실행하고 통과를 확인한다 (PR에서는 GitHub Actions가 같은 점검을 돌린다).
+   실행하고 통과를 확인한다. validate가 문서도 본다 — 없는 링크, 구조도에 빠지거나 없어진 파일, 취소선으로 보이는 물결표, 깨진 굵게 표시 (PR에서는 GitHub Actions가 같은 점검을 돌린다).
 4. PR 본문에 넣는다:
    - 변경 요약 (지식 n건, 절차 n건, 기각 n건)
    - 변경별 근거: 출처(발행처·발행일·링크), 적용 조건, 예상 효과
@@ -53,6 +53,7 @@
 
 ## 5. 병합 뒤 (저장소 주인)
 
-- PR을 검토하고 병합한다.
+- PR을 검토하고 병합한다. 검토하지 않은 회차 PR이 남아 있으면 다음 회차 전에 병합하거나 닫는다 — 오래되면 버전이 충돌한다.
+- `v<버전>` 릴리스를 만든다. 저장소 첫 화면의 Releases가 옛 버전을 최신으로 보이지 않게 하려는 것이다.
 - Claude 계정: 사용자 지정 → 플러그인 → 추가 → 마켓플레이스 관리 → "업데이트 확인".
 - Claude Code: `/plugin` → Marketplaces → 해당 마켓플레이스 → Update marketplace (자동 갱신을 켰으면 생략).

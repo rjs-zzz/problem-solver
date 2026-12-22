@@ -1,6 +1,6 @@
 # 스킬 설치 안내 — Claude · ChatGPT · Gemini
 
-업무 판단·기획 스킬 10종입니다. 같은 스킬 파일(SKILL.md, Agent Skills 표준)을 세 AI가 함께 읽습니다.
+업무 판단·기획 스킬 9종입니다 (문제해결 2종 + 기획 7종). 같은 스킬 파일(SKILL.md, Agent Skills 표준)을 세 AI가 함께 읽습니다.
 쓰는 AI를 골라 따라 하세요.
 
 **[Claude](#claude) · [ChatGPT](#chatgpt) · [Gemini](#gemini) · [스킬 목록](#스킬-목록) · [쓰는 요령](#쓰는-요령)**
@@ -29,8 +29,7 @@
 | feasibility-review-loop-p4 | P4 예산·법률·자원 타당성 검토 | [zip](https://github.com/rjs-zzz/planning-suite/raw/main/dist/feasibility-review-loop-p4.zip) |
 | roadmap-design-loop-p5 | P5 로드맵·역할분담·KPI 전개 | [zip](https://github.com/rjs-zzz/planning-suite/raw/main/dist/roadmap-design-loop-p5.zip) |
 | feedback-loop-p6 | P6 모니터링·환류 | [zip](https://github.com/rjs-zzz/planning-suite/raw/main/dist/feedback-loop-p6.zip) |
-| planning-orchestrator | P1~P6 연결·정합 검증 (계획서 전체를 쓸 때만) | [zip](https://github.com/rjs-zzz/planning-suite/raw/main/dist/planning-orchestrator.zip) |
-| visual-presenter | 결과를 표·도식·차트·한 장 요약으로 | [zip](https://github.com/rjs-zzz/planning-suite/raw/main/dist/visual-presenter.zip) |
+| planning-orchestrator | P1–P6 연결·정합 검증·계획서 조립 (계획서 전체를 쓸 때만) | [zip](https://github.com/rjs-zzz/planning-suite/raw/main/dist/planning-orchestrator.zip) |
 
 ## Claude
 
@@ -51,9 +50,9 @@
 /plugin install planning-suite-all@planning-suite
 ```
 
-- 셋째·넷째 줄은 기획 세트입니다. 묶음(`planning-suite-all`)이 P1~P6·관제·표현 8종을 함께 설치합니다.
+- 셋째·넷째 줄은 기획 세트입니다. 묶음(`planning-suite-all`)이 P1–P6·관제 7종을 함께 설치합니다.
   일부만 원하면 묶음 대신 개별로 설치합니다 (예: `/plugin install goal-setting-loop-p2@planning-suite`).
-  묶음이 있는 동안에는 개별 Phase를 끌 수 없으므로, 일부를 끄려면 묶음을 먼저 제거합니다 (8종은 남습니다).
+  묶음이 있는 동안에는 개별 Phase를 끌 수 없으므로, 일부를 끄려면 묶음을 먼저 제거합니다 (7종은 남습니다).
 - 설치 뒤 `/reload-plugins` 또는 새 세션에서 쓸 수 있습니다. 요청은 웹과 같은 문장으로 하면 됩니다.
 - 결과는 작업 폴더의 `outputs/`에 파일로 저장되고, 다음 단계 스킬이 그 파일을 찾아 이어받습니다.
 - 레드팀은 하위 에이전트가 별도 문맥·다른 모델로 **자동 실행**합니다. 아무 문서나 검증하려면
@@ -84,8 +83,8 @@
 
 ### 웹(gemini.google.com) · Mac 앱
 
-1. zip을 내려받아 압축을 풉니다. 스킬 이름의 폴더가 나옵니다 (안에 SKILL.md가 있음).
-2. 설정 → 스킬 → 업로드에서 그 **폴더**를 올립니다.
+1. 사용자 지정(Customize) → 스킬 → 업로드에서 zip을 올립니다.
+2. 거부되면 압축을 풀어 나온 스킬 이름의 **폴더**를 올립니다 (안에 SKILL.md가 있음).
    SKILL.md 한 파일만 올리면 딸린 참고 파일(modules·templates 등)이 빠집니다.
 3. 채팅에서 `/problem-solver`처럼 불러 씁니다. 올린 스킬은 휴대폰 앱에서도 쓸 수 있습니다.
 
@@ -100,8 +99,8 @@ gemini skills install https://github.com/rjs-zzz/planning-suite.git --path plugi
 
 ## 쓰는 요령
 
-- **기획 단계 잇기**: 앞 단계 결과 끝의 `[DATA-PN-OUTPUT]` 블록을 복사해 다음 단계 대화에 붙여 넣습니다. 어느 AI에서나 같습니다.
-- **red-team**: 작성한 대화가 아닌 **새 대화**에서, 가능하면 작성할 때와 **다른 AI**로 돌립니다 (Claude Code는 자동).
+- **기획 단계 잇기**: 앞 단계 결과 끝의 `[DATA-PN-OUTPUT]` 블록을 복사해 다음 단계 대화에 붙여 넣습니다 (P1은 블록 대신 환경분석 보고서를 붙입니다). 어느 AI에서나 같습니다.
+- **red-team**: 작성한 대화가 아닌 **새 대화**에서, 가능하면 작성할 때와 **다른 AI**로 돌립니다 (Claude Code는 레드팀 경로를 고르면 자동).
 - **민감정보**: 개인정보·대외비는 가리고 넣습니다.
 - **새 버전**: 파일로 설치했다면 같은 zip을 다시 올립니다. 바뀐 내용은 [problem-solver](https://github.com/rjs-zzz/problem-solver/blob/main/CHANGELOG.md) · [planning-suite](https://github.com/rjs-zzz/planning-suite/blob/main/CHANGELOG.md) 변경 이력에 있습니다.
 - 메뉴 이름과 지원 범위는 각 회사의 개편에 따라 바뀝니다 (2026-11 기준). 막히면 [Issue](https://github.com/rjs-zzz/problem-solver/issues)로 알려 주세요.

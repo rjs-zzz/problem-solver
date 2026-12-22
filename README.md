@@ -2,35 +2,34 @@
 
 [English README](README.en.md)
 
-업무 문제를 **6단계(정의 → 구조화 → 진단 → 대안 → 결정 → 보고)**로 해결하고,
+업무 문제를 **6단계** — 정의 → 구조화 → 진단 → 대안 → 결정 → 보고 — 로 풀어 결재용 검토 보고서로 내고,
 최종 결론 전 **5축 반대 검토**(본질·전제·체크리스트 점검·상방·정면 반대)를 자동으로 거치는
 구조적 문제해결 Claude Skill입니다. 함께 들어 있는 **red-team** 스킬은 그 검토를
 **새 대화 · 다른 모델**에서 다시 돌려, 작성한 쪽이 스스로를 채점하는 한계를 줄입니다.
 
-"이 문제 어떻게 해결하지", "A안 B안 중 뭐가 나아", "판단해줘" 같은
-**단일 결론(선택·가부·원인 판정)이 필요한 요청**에 반응합니다.
+"검토 보고서로 정리해줘", "A안 B안 비교 검토 보고", "원인 분석 보고서", "Go/No-Go 판단 보고"처럼
+**단일 결론(선택·가부·원인 판정)을 보고서로 받으려는 요청**에 반응합니다.
+"뭐가 나아?", "어떻게 생각해?" 같은 가벼운 의견 요청에는 반응하지 않습니다 — 스킬 없이 그냥 물어보면 됩니다.
 
 공공기관·관공서의 정책 판단·사업 검토·대안 비교 보고서 작성에
 특히 유용합니다 — 기재부·행안부 보고서 양식(두괄식·개조식)을
 기본으로 출력하고, 근거 등급·가정 표기·감사 대응력까지 자동으로
 챙깁니다.
 
-중장기 발전계획·경영계획·사업계획 등 계획서 수립 업무의 경우에는 
-환경분석부터 목표 체계, 전략과제, 타당성 검토, 로드맵, 환류 체계까지 
-기재부·행안부 보고서 양식 그대로 이어서 산출하고, 
-단계별 정합성을 자동으로 검증하는 planning-suite skill(https://github.com/rjs-zzz/planning-suite) 사용하세요. 
+중장기 발전계획·경영계획·사업계획 같은 **계획서**를 쓸 때는 [planning-suite](https://github.com/rjs-zzz/planning-suite)를 쓰세요.
+환경분석부터 목표 체계, 전략과제, 타당성 검토, 로드맵, 환류 체계까지 이어서 내고 단계별 정합성을 검증합니다.
 
 ## 빠른 시작
 
-**1. 설치** — 아래 [설치](#설치). Claude.ai는 zip 파일 하나를 올리면 끝납니다.
+**1. 설치** — 아래 [설치](#설치). Claude.ai는 zip 파일 하나를 올리면 됩니다 (레드팀까지 쓰려면 두 개).
 
 **2. 요청** — 평소 말투로 쓰면 됩니다. 발동하지 않으면 앞에 "problem-solver로"를 붙이세요.
 
 - "problem-solver로 검토해줘. 노후 교육시스템을 교체할지 유지보수 계약을 연장할지 정해야 해."
-- "A안(자체 개발)과 B안(외주) 중 뭐가 나은지 판단해줘."
-- "민원 처리 기간이 작년보다 길어진 원인 분석해줘."
+- "A안(자체 개발)과 B안(외주)을 비교해서 검토 보고서로 정리해줘."
+- "민원 처리 기간이 작년보다 길어졌어. 원인 분석 보고서 만들어줘."
 
-**3. 준비물** — 많이 줄수록 결론이 단단해집니다. 꼭 필요한 것은 위 두 줄뿐입니다.
+**3. 준비물** — 많이 줄수록 결론이 단단해집니다. 꼭 필요한 것은 아래 표의 처음 두 줄뿐입니다.
 
 | 준비물 | 없으면 |
 |---|---|
@@ -41,8 +40,8 @@
 | 근거 자료 — 실적·견적·규정·회의록 | 금액 계산 없이 등급 판정만 (수치를 지어내지 않음) |
 | 조직 정보 — 아래 `[조직 프로필]` | 일반 조직 기준 적용 |
 
-"준비물 양식 줘"라고 하면 채워 넣을 양식을 보여줍니다. 스킬은 **필수가 빠졌을 때만** 멈춰서 묻고,
-나머지는 가정으로 채운 뒤 보고서 첫 장에 **입력 현황**과 **바뀌면 결론이 달라지는 입력 3개**를 적습니다.
+"준비물 양식 줘"라고 하면 채워 넣을 양식을 보여줍니다. 멈춰서 묻는 때는 규모에 따라 다릅니다 — 약식은 필수가 빠졌을 때만,
+표준은 권장 자료까지 빠졌으면 한 번, 정식은 계획 승인 때입니다. 실행이 시작되면 다시 묻지 않고 가정으로 채운 뒤 보고서 첫 장에 **입력 현황**과 **바뀌면 결론이 달라지는 입력 3개**를 적습니다.
 → [입력 점검 예시](examples/00_입력점검-예시.md)
 
 **4. 조직 맞춤** — 아래 블록을 한 번 써서 대화에 붙여넣으세요. 파일을 고칠 필요가 없습니다.
@@ -59,16 +58,16 @@
 - 예산 주기·고정 일정:
 ```
 
-**5. 분량 조절** — "약식으로"(1~3매, 묻지 않고 바로) / "표준으로"(5~10매) / "정식으로"(15매 이내, 계획 승인 후 진행).
+**5. 분량 조절** — "약식으로"(1–3매, 묻지 않고 바로) / "표준으로"(5–10매) / "정식으로"(15매 이내, 계획 승인 후 진행).
 
-**보고서에 들어가는 실무 항목** — 정식은 필수, 표준은 해당할 때만, 약식은 넣지 않습니다.
+**보고서에 들어가는 실무 항목** — 정식은 필수, 표준은 해당할 때만, 약식은 넣지 않습니다(법령이 걸리면 1줄만).
 
 - 법령·규정·절차 검토 / 타 기관 사례 비교 / 총비용 비교(도입·운영·전환·종료) / 이해관계자 영향과 대응
-- 예상 질의·답변 3~5개 (이사회·상급기관·대외 안건)
+- 예상 질의·답변 3–5개 (정식 중 이사회·상급기관·대외 안건, 표준은 요청할 때), 이사회처럼 의결로 정하는 안건이면 **의결 주문(안)**
 - "원인 분석 보고서"를 요청하면 대안 비교 대신 **원인 판정표**(근거·경쟁 가설·남은 확인)로 씁니다.
 
 **6. 독립 검증 (레드팀)** — 같은 대화·같은 모델의 검토는 작성할 때의 논리와 오류를 공유합니다.
-중요한 결정은 06 검토를 **다른 대화, 다른 모델**에서 받으세요.
+중요한 결정은 06 검토를 **다른 대화, 다른 모델**에서 받으세요. 아래는 손으로 하는 순서이고, Claude Code에서는 레드팀 경로를 고르면 자동으로 됩니다([달라지는 점](#claude-code에서-달라지는-점)).
 
 | 순서 | 어디서 | 무엇을 |
 |---|---|---|
@@ -121,13 +120,13 @@
 - **5 Whys, MECE 로직트리, Kepner-Tregoe, Working Backwards, 가중
   평가매트릭스** 등 검증된 방법론을 단계별로 강제 적용
 - 표준·정식 규모에서는 모든 결론 전에 **5축 반대 검토**(A 본질·B 전제·
-  C 체크리스트 점검·D 상방·E 정면 반대)가 카드 한 장만 보고 1회 공격 →
+  C 체크리스트 점검·D 상방·E 정면 반대)가 결론 요약 카드와 문서 원문을 근거로 1회 공격 →
   문서상 방어 판정(성립/불가/미해결(조건부)) → 종합 판정 (약식 규모는 C축(체크리스트) 약식 +
   스틸맨 1회). 인물 연기·왕복 토론은 하지 않는다 — 같은 모델의 역할극은 독립
   검증이 아니므로, 독립 검증은 레드팀(다른 모델)으로 한다
-- 대안 채점은 채점표 1벌 + 관점(재무·현장·감사) 대조 — 관점에 따라 갈리는 칸만
-  '쟁점'으로 표시한다 (역할별 표를 평균 내지 않는다)
-- 근거를 4등급([1급] 로컬 자료 ~ [4급] 보도자료)으로 관리하고,
+- 대안 채점은 채점표 1벌 + 관점(재무·현장·감사) 대조 — 갈리는 칸만 '쟁점'으로 표시한다
+  (역할별 표를 평균 내지 않는다). 약식은 채점 없이 ◎/△/× 간이판정, 원인 판정은 채점 대신 원인 판정표를 쓴다
+- 근거를 4등급([1급] 사용자가 준 내부 자료부터 [4급] 보도자료·블로그까지)으로 관리하고,
   확정 사실과 가정을 항상 구분 표기
 - 완료 조건·분량 상한·보고서 규모를 미리 정의해 무한정 늘어지지 않음
 
@@ -157,15 +156,15 @@
 | 산출물 | 응답 본문 | 작업 폴더 `outputs/YYYYMMDD_사안_종류_v1.md`에 저장, 응답에는 요지와 경로 |
 | 다음 단계로 넘기기 | `[DATA-…]` 블록 복사·붙여넣기 | 붙여넣기 없음 — 다음 스킬이 `outputs/`에서 찾아 읽음 |
 
-- 레드팀 자동 실행은 계획 단계(Phase A)에서 「레드팀 — 자동」을 고르면 작동합니다. 독립성 등급은
+- 레드팀 자동 실행은 계획 단계에서 「레드팀 — 자동」을 고르거나, 정식에서 검증 경로를 고르지 않고 승인하면 작동합니다. 독립성 등급은
   `[RT-RETURN]`의 `run_mode: 독립 문맥 자동`과 함께 보고서 Ⅴ장에 남습니다.
-- 하위 에이전트는 작성 대화·작업 폴더·CLAUDE.md를 보지 못합니다(R1·R2). 모델은 작성 모델과 다른 모델로
+- 레드팀 하위 에이전트는 작성 대화와 CLAUDE.md를 보지 못하고 넘겨받은 문서만 검토합니다(R1·R2). 모델은 작성 모델과 다른 모델로
   지정됩니다(R3) — Opus로 썼으면 Sonnet, Sonnet으로 썼으면 Opus.
 - 하위 에이전트는 다시 하위 에이전트를 띄우지 않습니다. 병렬 분기는 메인이 직접 띄웁니다.
 - 실측(2026-12): 근거 수집 트랙 1개 약 3만 토큰·20~40초, 레드팀 1회 약 8만 토큰·3분 — `evals/results/2026-12-19_2.0.1.md`.
 - 법령·통계 MCP 서버가 연결돼 있으면 스킬이 우선 활용합니다. 없으면 웹 검색으로 대신하고 그 사실을 적습니다.
 
-### Claude.ai (웹/데스크톱/모바일) — 파일 하나만 올리기
+### Claude.ai (웹/데스크톱/모바일) — 파일 올리기
 
 1. [`dist/problem-solver.zip`](dist/problem-solver.zip)과 [`dist/red-team.zip`](dist/red-team.zip)을 내려받습니다.
    (레드팀 경로를 쓰려면 두 개 모두 필요합니다)
@@ -183,7 +182,7 @@ ChatGPT와 Gemini도 같은 SKILL.md 형식(Agent Skills 표준)을 읽습니다
 | AI | 방법 |
 |---|---|
 | ChatGPT | Skills → Create → Upload from your computer에서 zip을 올립니다 |
-| Gemini (웹 gemini.google.com · Mac 앱) | 설정 → 스킬 → 업로드. zip이 거부되면 압축을 풀어 스킬 폴더를 올립니다 |
+| Gemini (웹 gemini.google.com · Mac 앱) | 사용자 지정(Customize) → 스킬 → 업로드. zip이 거부되면 압축을 풀어 스킬 폴더를 올립니다 |
 | Gemini CLI | `gemini skills install https://github.com/rjs-zzz/problem-solver.git --path plugins/problem-solver/skills/problem-solver` (red-team은 경로 끝을 `red-team`으로) |
 
 - 부를 때: ChatGPT는 `@스킬명`, Gemini는 `/스킬명`. 요청이 스킬 설명과 맞으면 알아서 고르기도 합니다.
@@ -196,7 +195,7 @@ ChatGPT와 Gemini도 같은 SKILL.md 형식(Agent Skills 표준)을 읽습니다
 ### 설치 전에 결과물부터 보기
 
 [`examples/00_입력점검-예시.md`](examples/00_입력점검-예시.md)
-— 실행 전에 무엇을 묻고, 그 결과가 보고서 첫 장에 어떻게 남는지 보여줍니다.
+— 표준 규모에서 실행 전에 무엇을 묻고, 그 결과가 보고서 첫 장에 어떻게 남는지 보여줍니다.
 
 [`examples/01_short-report_교육시스템-교체.md`](examples/01_short-report_교육시스템-교체.md)
 — 약식 규모 실행 시 나오는 전체 산출물(결론·건의 → 배경과 원인 진단 →
@@ -206,43 +205,61 @@ ChatGPT와 Gemini도 같은 SKILL.md 형식(Agent Skills 표준)을 읽습니다
 
 ```
 problem-solver/
-├── .claude-plugin/marketplace.json
+├── .claude-plugin/
+│   └── marketplace.json                # 마켓플레이스 카탈로그
+├── .github/workflows/
+│   └── validate.yml                    # push·PR마다 자동 점검
 ├── plugins/problem-solver/
 │   ├── .claude-plugin/plugin.json
-│   └── skills/problem-solver/
-│       ├── SKILL.md                    # 워크플로우 총괄, 트리거 조건
-│       ├── modules/
-│       │   ├── 00_problem-framing.md   # 문제 정의 (5 Whys, 드러커식 재구성)
-│       │   ├── 01_issue-structuring.md # MECE 로직트리 분해
-│       │   ├── 02_root-cause.md        # Kepner-Tregoe 원인 진단
-│       │   ├── 03_options.md           # Working Backwards 대안 도출
-│       │   ├── 04_decision.md          # 가중 평가매트릭스 + 가역성 판별
-│       │   ├── 05_reporting.md         # 민토 피라미드 결정 요청 보고서
-│       │   └── 06_critic-review.md     # 5축 반대 검토 (비판적 검토)
-│       ├── references/rt_protocol.md   # 레드팀 규약 사본 (shared/ 원본)
-│       └── templates/
-│           ├── report_short.md         # 약식 보고 (1~3매)
-│           ├── report_full.md          # 표준·정밀 보고 (5~15매)
-│           ├── decision_matrix.md      # 가중 평가매트릭스 템플릿
-│           ├── intake_sheet.md         # 입력 양식 (준비물 안내)
-│           └── data_block.md           # [DATA-PS-OUTPUT] 인계 블록 스키마
-│       └── references/parallel_dispatch.md # 병렬 근거 수집(F1·F2) 지시서·반환 형식
-│   ├── agents/red-team-reviewer.md     # Claude Code 전용 — 레드팀 독립 실행 하위 에이전트
-│   ├── agents/evidence-researcher.md   # Claude Code 전용 — 근거 수집 트랙 하위 에이전트 (planning-suite도 사용)
-│   ├── commands/red-team-run.md        # Claude Code 전용 — /problem-solver:red-team-run
-│   ├── evals/                          # claude plugin eval 사례 (evals/cases.md에서 생성)
-│   └── skills/red-team/
-│       ├── SKILL.md                    # 사용 규칙 게이트 → 카드 → 06 5축 검토 → [RT-RETURN]
-│       ├── modules/06_critic-review.md # 06 사본 (tools/sync_common.py가 복사 — 직접 수정 금지)
-│       └── references/rt_protocol.md
-├── dist/problem-solver.zip · red-team.zip  # Claude.ai 업로드용 (tools/build_dist.py로 생성)
-├── examples/                           # 산출물·입력 점검 예시
-├── COMMON_CONTROLS.md                  # 공통 실행 통제 블록 원본
+│   ├── skills/
+│   │   ├── problem-solver/
+│   │   │   ├── SKILL.md                # 진행 총괄, 발동 조건, 규모 판정표
+│   │   │   ├── modules/
+│   │   │   │   ├── 00_problem-framing.md   # 문제 정의 (5 Whys, 드러커식 재구성)
+│   │   │   │   ├── 01_issue-structuring.md # MECE 로직트리 분해
+│   │   │   │   ├── 02_root-cause.md        # 원인 진단 (Kepner-Tregoe, 경쟁 가설 대조)
+│   │   │   │   ├── 03_options.md           # 대안 도출 (Working Backwards, 사례 비교)
+│   │   │   │   ├── 04_decision.md          # 채점·민감도·총비용 비교·가역성 판별
+│   │   │   │   ├── 05_reporting.md         # 보고서 작성 (결론 유형별 구성, 실무 항목)
+│   │   │   │   └── 06_critic-review.md     # 5축 반대 검토 (원본)
+│   │   │   ├── templates/
+│   │   │   │   ├── report_short.md     # 약식 보고 (1–3매)
+│   │   │   │   ├── report_full.md      # 표준·정식 보고 (5–15매)
+│   │   │   │   ├── decision_matrix.md  # 채점표·민감도표·교차검증 패키지
+│   │   │   │   ├── intake_sheet.md     # 준비물 양식
+│   │   │   │   └── data_block.md       # [DATA-PS-OUTPUT] 인계 블록 스키마
+│   │   │   └── references/
+│   │   │       ├── parallel_dispatch.md # 병렬 근거 수집(F1·F2) 지시서·반환 형식
+│   │   │       ├── frontier_scan.md    # shared/ 사본
+│   │   │       └── rt_protocol.md      # shared/ 사본
+│   │   └── red-team/
+│   │       ├── SKILL.md                # 사용 규칙 점검 → 카드 → 5축 검토 → [RT-RETURN]
+│   │       ├── modules/06_critic-review.md # problem-solver 06의 사본 (직접 고치지 않음)
+│   │       └── references/             # frontier_scan.md · rt_protocol.md 사본
+│   ├── agents/                         # Claude Code 전용
+│   │   ├── red-team-reviewer.md        # 레드팀 독립 실행 하위 에이전트
+│   │   └── evidence-researcher.md      # 근거 수집 하위 에이전트 (planning-suite도 사용)
+│   ├── commands/
+│   │   └── red-team-run.md             # Claude Code 전용 — /problem-solver:red-team-run
+│   └── evals/                          # 자동 시험용 사례 (evals/cases.md에서 생성)
+├── dist/                               # 웹 업로드용 zip (tools/build_dist.py로 생성)
+│   ├── problem-solver.zip
+│   └── red-team.zip
 ├── shared/                             # 공통 참조 원본 (각 스킬 references/로 복사)
-│   ├── frontier_scan.md                # 최신 동향 탐색 공통 절차
+│   ├── frontier_scan.md                # 최신 동향 탐색 절차
 │   └── rt_protocol.md                  # 레드팀 사용 규칙·블록 스키마
-├── CLAUDE.md                           # 저장소 작업 규칙 (Claude Code로 고칠 때 자동으로 읽힘)
-└── tools/                              # sync_common.py · build_dist.py · build_evals.py · validate.py
+├── COMMON_CONTROLS.md                  # 공통 실행 통제 블록 원본
+├── evals/                              # 시험 사례(cases.md)와 결과 기록(results/)
+├── examples/                           # 입력 점검·약식 보고서 예시
+├── tools/                              # sync_common.py · build_dist.py · build_evals.py · validate.py
+├── INSTALL.md                          # Claude·ChatGPT·Gemini 통합 설치 안내
+├── README.md
+├── README.en.md
+├── CHANGELOG.md                        # 변경 이력
+├── MAINTENANCE.md                      # 월간 자가개선 절차
+├── improvement_inbox.md                # 개선 후보·확인한 동향
+├── CLAUDE.md                           # 저장소 작업 규칙
+└── LICENSE
 ```
 
 ## 함께 쓰는 스킬 — Planning Suite
@@ -250,7 +267,7 @@ problem-solver/
 이 스킬은 **단일 결론**(선택·가부·원인 판정) 하나를 내는 데 특화돼
 있습니다. 다루는 문제가 계획서 전체 수립이거나, 아래 표의 산출물
 중 하나를 원한다면 별도 저장소 **`planning-suite`**(P1~P6 +
-관제 스킬 `planning-orchestrator`, 총 7개 스킬 세트)를 쓰는 편이
+관제 스킬 `planning-orchestrator`, 모두 7개 스킬)를 쓰는 편이
 맞습니다.
 
 | 원하는 산출물 | 쓸 스킬 |
@@ -286,9 +303,8 @@ planning-suite가 가정·Go/No-Go 조건·실행 개요를 재입력 없이 이
   - 계획을 먼저 확인하고 싶다 → "정식으로"를 지정하면 계획 승인 후 진행합니다.
 - **저장소를 고친 뒤**: `python tools/sync_common.py` → `python tools/build_dist.py` →
   `python tools/build_evals.py` → `python tools/validate.py` 순으로 실행하면 공통 블록·zip·시험 사례·버전·
-  매니페스트가 맞는지 확인됩니다. GitHub Actions가 push·PR마다 같은 점검을 돌립니다.
-- **영문판 스킬**: 이 저장소는 한국어 전용입니다(출력 형식도 한국
-  정부 보고서 양식).
+  매니페스트와 문서(링크·구조도·깨진 표시)가 맞는지 확인됩니다. GitHub Actions가 push·PR마다 같은 점검을 돌립니다.
+- **언어**: 한국어 전용입니다(출력 형식도 한국 정부 보고서 양식). 영문판 스킬은 없습니다 — [README.en.md](README.en.md)는 소개 문서만 영어입니다.
 
 ## 라이선스
 
